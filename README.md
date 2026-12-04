@@ -57,14 +57,16 @@ We compare daytime land surface temperature (LST) in informal and formal built-u
 
 ## Data
 
-Large spatial files are on **Zenodo** (DOI above), in `M3_spatial_data.zip`:
+Large spatial files are on **Zenodo** (DOI above), split into 11 zip files (4.4 GB in total). Unzip them all into one folder to get the folders below; download only the parts you need.
 
-| Folder in the zip | Content |
-|---|---|
-| `probability_2025/` | 2025 informal-settlement probability maps (Sentinel-2, 10 m, DeepLabV3–ResNet-50) |
-| `city_boundaries/` | Analysis boundaries: OpenStreetMap (Gaborone, Windhoek), Who's On First (Johannesburg), GADM level 1 (Maputo City) |
-| `gee_exports/` | Earth Engine exports: 30 m LST series, predictors, MODIS |
-| `stacks_90m/` | Analysis-ready 90 m stacks (`stack90_<CITY>.npz`), one per city |
+| Folder | Content | Zenodo file(s) |
+|---|---|---|
+| `probability_2025/` | 2025 informal-settlement probability maps (Sentinel-2, 10 m, DeepLabV3–ResNet-50) | `M3_spatial_probability_boundaries_tables.zip` |
+| `city_boundaries/` | Analysis boundaries: OpenStreetMap (Gaborone, Windhoek), Who's On First (Johannesburg), GADM level 1 (Maputo City) | `M3_spatial_probability_boundaries_tables.zip` |
+| `gee_exports/` | Earth Engine exports: 30 m LST series, predictors, MODIS (`.tif`); GEE logs, manifests and ERA5-Land table (`.csv`) | `M3_spatial_gee_<CITY>_*.zip` (9 files: JNB, MPM, GBE, WDH); `.csv` in `M3_spatial_probability_boundaries_tables.zip` |
+| `stacks_90m/` | Analysis-ready 90 m stacks (`stack90_<CITY>.npz`), one per city | `M3_spatial_stacks_90m.zip` |
+
+City codes: JNB = Johannesburg, MPM = Maputo, GBE = Gaborone, WDH = Windhoek.
 
 All source datasets are public in Google Earth Engine: Landsat 8/9 C2 L2, Sentinel-2 L2A + Cloud Score+, Dynamic World, SRTM, JRC Global Surface Water, GHS-POP R2023A, MODIS MOD11A1/MYD11A1, ERA5-Land.
 
@@ -77,7 +79,7 @@ All source datasets are public in Google Earth Engine: Landsat 8/9 C2 L2, Sentin
    conda env create -f environment.yml
    conda activate m3b
    ```
-2. **Get the inputs**: either run `gee/M3_GEE_allcities.js` in the Earth Engine Code Editor (upload the four city boundaries as assets and set their paths at the top of the script) or download `M3_spatial_data.zip` from Zenodo.
+2. **Get the inputs**: either run `gee/M3_GEE_allcities.js` in the Earth Engine Code Editor (upload the four city boundaries as assets and set their paths at the top of the script) or download the `M3_spatial_*.zip` files from Zenodo and unzip them into one folder.
 3. **Set paths**: put the GEE exports in `Desktop/M3_GEE/exports`, or edit the paths at the top of each script.
 4. **Run, in order:** the notebooks `01` → `02` → `03`, or the scripts:
    ```
