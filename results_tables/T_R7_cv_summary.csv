@@ -1,0 +1,27 @@
+,,,R2,R2,RMSE,RMSE,MAE,MAE,MoranI_resid,MoranI_resid
+,,,mean,std,mean,std,mean,std,mean,std
+model,scheme,city,,,,,,,,
+all predictors,block_1km,GBE,0.597,0.05,1.563,0.089,1.223,0.068,0.427,0.07
+all predictors,block_1km,JNB,0.44,0.066,2.039,0.131,1.313,0.063,0.211,0.068
+all predictors,block_1km,MPM,0.622,0.021,1.316,0.053,1.001,0.046,0.266,0.068
+all predictors,block_1km,WDH,0.544,0.027,1.347,0.055,1.053,0.049,0.37,0.064
+all predictors,buffered_block_1km,GBE,0.541,0.053,1.67,0.104,1.337,0.08,0.468,0.076
+all predictors,buffered_block_1km,JNB,0.402,0.061,2.107,0.12,1.386,0.064,0.24,0.075
+all predictors,buffered_block_1km,MPM,0.566,0.033,1.41,0.085,1.079,0.06,0.326,0.086
+all predictors,buffered_block_1km,WDH,0.419,0.037,1.52,0.077,1.189,0.067,0.4,0.075
+all predictors,random,GBE,0.625,0.029,1.518,0.06,1.183,0.035,0.296,0.027
+all predictors,random,JNB,0.458,0.059,2.013,0.217,1.296,0.055,0.189,0.037
+all predictors,random,MPM,0.641,0.021,1.285,0.055,0.975,0.032,0.167,0.028
+all predictors,random,WDH,0.58,0.021,1.306,0.041,1.015,0.033,0.222,0.036
+without ELEV/SLOPE,block_1km,GBE,0.57,0.045,1.617,0.092,1.268,0.071,0.443,0.066
+without ELEV/SLOPE,block_1km,JNB,0.403,0.057,2.106,0.116,1.377,0.069,0.249,0.078
+without ELEV/SLOPE,block_1km,MPM,0.586,0.022,1.377,0.055,1.05,0.049,0.295,0.073
+without ELEV/SLOPE,block_1km,WDH,0.508,0.022,1.399,0.053,1.095,0.051,0.403,0.06
+without ELEV/SLOPE,buffered_block_1km,GBE,0.515,0.05,1.716,0.105,1.373,0.077,0.467,0.068
+without ELEV/SLOPE,buffered_block_1km,JNB,0.37,0.059,2.163,0.118,1.434,0.076,0.267,0.083
+without ELEV/SLOPE,buffered_block_1km,MPM,0.539,0.031,1.454,0.083,1.112,0.061,0.335,0.091
+without ELEV/SLOPE,buffered_block_1km,WDH,0.395,0.032,1.552,0.073,1.215,0.061,0.416,0.062
+without ELEV/SLOPE,random,GBE,0.591,0.032,1.585,0.06,1.237,0.037,0.324,0.024
+without ELEV/SLOPE,random,JNB,0.42,0.054,2.082,0.206,1.364,0.051,0.23,0.039
+without ELEV/SLOPE,random,MPM,0.603,0.023,1.352,0.055,1.029,0.034,0.206,0.029
+without ELEV/SLOPE,random,WDH,0.539,0.026,1.369,0.046,1.068,0.037,0.269,0.033

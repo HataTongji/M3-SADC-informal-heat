@@ -1,0 +1,163 @@
+{
+ "G1": [
+  {
+   "city": "GBE",
+   "R2_mean": 0.599,
+   "R2_std": 0.005,
+   "R2_min": 0.589,
+   "R2_max": 0.607,
+   "RMSE_mean": 1.561,
+   "RMSE_std": 0.006,
+   "RMSE_min": 1.549,
+   "RMSE_max": 1.57
+  },
+  {
+   "city": "JNB",
+   "R2_mean": 0.447,
+   "R2_std": 0.004,
+   "R2_min": 0.439,
+   "R2_max": 0.454,
+   "RMSE_mean": 2.032,
+   "RMSE_std": 0.008,
+   "RMSE_min": 2.013,
+   "RMSE_max": 2.045
+  },
+  {
+   "city": "MPM",
+   "R2_mean": 0.629,
+   "R2_std": 0.003,
+   "R2_min": 0.625,
+   "R2_max": 0.634,
+   "RMSE_mean": 1.303,
+   "RMSE_std": 0.004,
+   "RMSE_min": 1.297,
+   "RMSE_max": 1.308
+  },
+  {
+   "city": "WDH",
+   "R2_mean": 0.539,
+   "R2_std": 0.006,
+   "R2_min": 0.527,
+   "R2_max": 0.547,
+   "RMSE_mean": 1.361,
+   "RMSE_std": 0.005,
+   "RMSE_min": 1.354,
+   "RMSE_max": 1.368
+  }
+ ],
+ "VIF_max": 32.65,
+ "G3": [
+  {
+   "city": "GBE",
+   "test_year": 2022,
+   "R2": 0.372,
+   "RMSE": 1.702,
+   "r": 0.657
+  },
+  {
+   "city": "GBE",
+   "test_year": 2023,
+   "R2": 0.385,
+   "RMSE": 2.35,
+   "r": 0.633
+  },
+  {
+   "city": "GBE",
+   "test_year": 2024,
+   "R2": 0.315,
+   "RMSE": 1.647,
+   "r": 0.635
+  },
+  {
+   "city": "GBE",
+   "test_year": 2025,
+   "R2": 0.601,
+   "RMSE": 1.556,
+   "r": 0.779
+  },
+  {
+   "city": "JNB",
+   "test_year": 2022,
+   "R2": -0.004,
+   "RMSE": 2.58,
+   "r": 0.35
+  },
+  {
+   "city": "JNB",
+   "test_year": 2023,
+   "R2": 0.147,
+   "RMSE": 2.251,
+   "r": 0.472
+  },
+  {
+   "city": "JNB",
+   "test_year": 2024,
+   "R2": 0.282,
+   "RMSE": 2.08,
+   "r": 0.557
+  },
+  {
+   "city": "JNB",
+   "test_year": 2025,
+   "R2": 0.438,
+   "RMSE": 2.043,
+   "r": 0.666
+  },
+  {
+   "city": "MPM",
+   "test_year": 2022,
+   "R2": 0.563,
+   "RMSE": 1.671,
+   "r": 0.76
+  },
+  {
+   "city": "MPM",
+   "test_year": 2023,
+   "R2": 0.58,
+   "RMSE": 1.78,
+   "r": 0.796
+  },
+  {
+   "city": "MPM",
+   "test_year": 2024,
+   "R2": 0.53,
+   "RMSE": 1.68,
+   "r": 0.742
+  },
+  {
+   "city": "MPM",
+   "test_year": 2025,
+   "R2": 0.627,
+   "RMSE": 1.308,
+   "r": 0.795
+  },
+  {
+   "city": "WDH",
+   "test_year": 2022,
+   "R2": 0.524,
+   "RMSE": 1.914,
+   "r": 0.805
+  },
+  {
+   "city": "WDH",
+   "test_year": 2023,
+   "R2": 0.21,
+   "RMSE": 1.558,
+   "r": 0.532
+  },
+  {
+   "city": "WDH",
+   "test_year": 2024,
+   "R2": 0.496,
+   "RMSE": 1.626,
+   "r": 0.729
+  },
+  {
+   "city": "WDH",
+   "test_year": 2025,
+   "R2": 0.54,
+   "RMSE": 1.353,
+   "r": 0.746
+  }
+ ]
+}

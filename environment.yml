@@ -1,0 +1,14 @@
+name: m3b
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - rasterio
+  - geopandas
+  - scipy
+  - scikit-learn
+  - shap
+  - matplotlib
+  - pandas
+  - notebook
+  - ipykernel

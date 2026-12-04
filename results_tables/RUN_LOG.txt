@@ -1,0 +1,259 @@
+
+######## M3 OVERNIGHT RUN START 2026-12-01 00:27 ########
+
+================ S0 build 90 m stacks  (00:27) ================
+   Windhoek: slum probability = Windhoek_2025_Prob.tif
+WDH: grid (596, 504) (90 m) | informal 1,683 | formal 1,965 | urban built 9,658 | rural ring 15,938 (elev tol ±50 m)
+   Gaborone: slum probability = Gaborone_2025_Prob.tif
+GBE: grid (710, 611) (90 m) | informal 158 | formal 1,600 | urban built 9,897 | rural ring 73,253 (elev tol ±50 m)
+   Maputo: slum probability = Maputo_2025_Prob.tif
+MPM: grid (829, 994) (90 m) | informal 2,139 | formal 42,111 | urban built 54,855 | rural ring 85,505 (elev tol ±50 m)
+   Johannesburg: slum probability = Johannesburg_2025_Prob.tif
+JNB: grid (1106, 896) (90 m) | informal 8,389 | formal 43,622 | urban built 105,653 | rural ring 59,376 (elev tol ±50 m)
+---------------- OK (6.6 min) ----------------
+
+================ S1 R2 QA + R3 SUHI  (00:34) ================
+R2 Landsat vs MODIS (1 km):
+ city   modis  n_1km     r  bias_C  RMSE_C  clear_obs_2025_median
+ WDH MOD_DAY   2430 0.764    8.83    8.93              32.000000
+ WDH MYD_DAY   2430 0.629    2.21    2.73              32.000000
+ GBE MOD_DAY   3518 0.751    5.30    5.74              11.000000
+ GBE MYD_DAY   3518 0.741   -1.39    2.46              11.000000
+ MPM MOD_DAY   3381 0.706    5.24    5.57              11.777778
+ MPM MYD_DAY   3383 0.651    0.13    2.35              11.777778
+ JNB MOD_DAY   8100 0.605    7.34    7.58              10.000000
+ JNB MYD_DAY   8100 0.442    3.30    3.92              10.000000
+
+R3 SUHI (C), 10 km ring, L8+L9:
+ city     GBE   JNB   MPM   WDH
+season                        
+2014    1.31 -0.80  3.15 -2.83
+2015   -1.45 -0.97  2.38 -2.75
+2016   -1.48 -2.82  0.84 -2.82
+2017    3.04  0.47  3.45 -2.96
+2018   -1.45  0.66  2.93 -2.87
+2019   -0.98 -1.11  0.89 -3.34
+2020    1.45 -2.29  2.67 -2.53
+2021    3.67  1.19  4.95 -0.93
+2022    0.14  2.81  4.52 -5.88
+2023    3.22  1.33  4.75 -1.28
+2024   -1.41 -0.48  3.56 -3.04
+2025    0.57 -1.70  2.80 -2.35
+
+Ring sensitivity 2025:
+ city      GBE   JNB   MPM   WDH
+ring_km                        
+5        1.16 -2.00  2.75 -2.30
+10       0.57 -1.70  2.80 -2.35
+15       0.25 -1.41  3.02 -2.33
+---------------- OK (0.0 min) ----------------
+
+================ S2 R4 penalty + R5 decoupling  (00:34) ================
+R4 informal heat penalty (C, 2025):
+ city                       variant  n_inf  n_frm  penalty_C  CI_low  CI_high
+ WDH main (P>0.7, DW built, L8+L9)   1683   1965      -0.71   -1.11    -0.33
+ WDH                         P>0.6   3038   1965      -0.32   -0.71     0.09
+ WDH                         P>0.8    549   1965      -1.14   -1.51    -0.73
+ WDH              no DW built mask   1740   1965      -0.65   -1.05    -0.24
+ WDH                Landsat-8 only   1683   1965      -0.50   -1.04     0.17
+ WDH elevation-matched (25 m bins)   1683   1965      -1.09     NaN      NaN
+ GBE main (P>0.7, DW built, L8+L9)    158   1600       0.03   -0.46     0.64
+ GBE                         P>0.6    557   1600       0.81    0.23     1.61
+ GBE                         P>0.8    112   1600      -0.05   -0.53     0.53
+ GBE              no DW built mask    158   1600       0.03   -0.42     0.58
+ GBE                Landsat-8 only    158   1600      -0.64   -1.17    -0.19
+ GBE elevation-matched (25 m bins)    158   1600      -0.23     NaN      NaN
+ MPM main (P>0.7, DW built, L8+L9)   2139  42111       1.05    0.74     1.29
+ MPM                         P>0.6   3877  42111       0.94    0.64     1.19
+ MPM                         P>0.8    905  42111       1.15    0.84     1.34
+ MPM              no DW built mask   3795  42111      -0.22   -0.94     0.34
+ MPM                Landsat-8 only   2139  42111       1.16    0.84     1.49
+ MPM elevation-matched (25 m bins)   2139  42111       1.38     NaN      NaN
+ JNB main (P>0.7, DW built, L8+L9)   8389  43622       2.96    2.76     3.15
+ JNB                         P>0.6  16586  43622       2.88    2.71     3.08
+ JNB                         P>0.8   3000  43622       3.07    2.80     3.47
+ JNB              no DW built mask   9181  43622       2.91    2.73     3.12
+ JNB                Landsat-8 only   8389  43622       2.99    2.73     3.25
+ JNB elevation-matched (25 m bins)   8389  43622       2.94     NaN      NaN
+
+R5 city ranks:
+ city  SUHI_2025_C  penalty_2025_C  rank_SUHI  rank_penalty
+ WDH        -2.35           -0.71        4.0           4.0
+ GBE         0.57            0.03        2.0           3.0
+ MPM         2.80            1.05        1.0           2.0
+ JNB        -1.70            2.96        3.0           1.0
+
+R5 within-city 1 km blocks:
+ city  n_blocks  spearman_rho  CI_low  CI_high
+ WDH         1           NaN     NaN      NaN
+ GBE         1           NaN     NaN      NaN
+ MPM        19        -0.418  -0.709    0.092
+ JNB        38        -0.084  -0.436    0.309
+---------------- OK (0.2 min) ----------------
+
+================ S3 R6 trends  (00:34) ================
+R6 Sen slope (C/yr), LST relative to rural ring, 2014-2025:
+ series                      L8+L9  L8only
+city zone                                
+GBE  formal                 0.095   0.089
+     informal               0.091   0.037
+     informal_minus_formal -0.048  -0.067
+     urban_built            0.151   0.118
+JNB  formal                 0.114   0.118
+     informal               0.199   0.198
+     informal_minus_formal  0.061   0.044
+     urban_built            0.113   0.115
+MPM  formal                 0.177   0.131
+     informal               0.157   0.166
+     informal_minus_formal -0.015  -0.016
+     urban_built            0.185   0.129
+WDH  formal                 0.109   0.135
+     informal              -0.054  -0.076
+     informal_minus_formal -0.155  -0.160
+     urban_built            0.014   0.043
+
+R6 Mann-Kendall p-values:
+ series                      L8+L9  L8only
+city zone                                
+GBE  formal                 0.451   0.732
+     informal               0.732   0.945
+     informal_minus_formal  0.732   0.537
+     urban_built            0.537   0.537
+JNB  formal                 0.537   0.304
+     informal               0.244   0.115
+     informal_minus_formal  0.016   0.193
+     urban_built            0.304   0.150
+MPM  formal                 0.193   0.451
+     informal               0.373   0.373
+     informal_minus_formal  0.945   0.837
+     urban_built            0.193   0.373
+WDH  formal                 0.373   0.244
+     informal               0.631   0.732
+     informal_minus_formal  0.115   0.086
+     urban_built            0.537   0.304
+
+ERA5 vs rural-ring LST, Pearson r per city:
+ city
+GBE    0.58
+JNB    0.68
+MPM    0.51
+WDH    0.34
+---------------- OK (0.0 min) ----------------
+
+================ S4 R7 Random Forest CV + LOCO  (00:34) ================
+RF sample:
+ cls   formal  informal  non_urban  other_urban
+city                                          
+GBE     1052        61        737         1500
+JNB     1250      1250        859         1500
+MPM     1250      1052        706         1500
+WDH     1024       680        546         1500
+   CV done: all predictors, seed 42  (00:35)
+   CV done: all predictors, seed 7  (00:35)
+   CV done: all predictors, seed 2026  (00:36)
+   CV done: without ELEV/SLOPE, seed 42  (00:37)
+   CV done: without ELEV/SLOPE, seed 7  (00:38)
+   CV done: without ELEV/SLOPE, seed 2026  (00:38)
+R7 CV summary:
+                                                R2          RMSE           MAE        MoranI_resid       
+                                             mean    std   mean    std   mean    std         mean    std
+model              scheme             city                                                              
+all predictors     block_1km          GBE   0.597  0.050  1.563  0.089  1.223  0.068        0.427  0.070
+                                      JNB   0.440  0.066  2.039  0.131  1.313  0.063        0.211  0.068
+                                      MPM   0.622  0.021  1.316  0.053  1.001  0.046        0.266  0.068
+                                      WDH   0.544  0.027  1.347  0.055  1.053  0.049        0.370  0.064
+                   buffered_block_1km GBE   0.541  0.053  1.670  0.104  1.337  0.080        0.468  0.076
+                                      JNB   0.402  0.061  2.107  0.120  1.386  0.064        0.240  0.075
+                                      MPM   0.566  0.033  1.410  0.085  1.079  0.060        0.326  0.086
+                                      WDH   0.419  0.037  1.520  0.077  1.189  0.067        0.400  0.075
+                   random             GBE   0.625  0.029  1.518  0.060  1.183  0.035        0.296  0.027
+                                      JNB   0.458  0.059  2.013  0.217  1.296  0.055        0.189  0.037
+                                      MPM   0.641  0.021  1.285  0.055  0.975  0.032        0.167  0.028
+                                      WDH   0.580  0.021  1.306  0.041  1.015  0.033        0.222  0.036
+without ELEV/SLOPE block_1km          GBE   0.570  0.045  1.617  0.092  1.268  0.071        0.443  0.066
+                                      JNB   0.403  0.057  2.106  0.116  1.377  0.069        0.249  0.078
+                                      MPM   0.586  0.022  1.377  0.055  1.050  0.049        0.295  0.073
+                                      WDH   0.508  0.022  1.399  0.053  1.095  0.051        0.403  0.060
+                   buffered_block_1km GBE   0.515  0.050  1.716  0.105  1.373  0.077        0.467  0.068
+                                      JNB   0.370  0.059  2.163  0.118  1.434  0.076        0.267  0.083
+                                      MPM   0.539  0.031  1.454  0.083  1.112  0.061        0.335  0.091
+                                      WDH   0.395  0.032  1.552  0.073  1.215  0.061        0.416  0.062
+                   random             GBE   0.591  0.032  1.585  0.060  1.237  0.037        0.324  0.024
+                                      JNB   0.420  0.054  2.082  0.206  1.364  0.051        0.230  0.039
+                                      MPM   0.603  0.023  1.352  0.055  1.029  0.034        0.206  0.029
+                                      WDH   0.539  0.026  1.369  0.046  1.068  0.037        0.269  0.033
+
+R7 leave-one-city-out:
+              model held_out_city     R2  RMSE   MAE  MoranI_resid
+    all predictors           WDH -6.347 5.470 5.170         0.465
+    all predictors           GBE  0.286 2.098 1.680         0.669
+    all predictors           MPM  0.375 1.698 1.299         0.456
+    all predictors           JNB -2.607 5.198 4.682         0.478
+without ELEV/SLOPE           WDH -3.904 4.469 4.138         0.473
+without ELEV/SLOPE           GBE  0.211 2.205 1.764         0.545
+without ELEV/SLOPE           MPM  0.301 1.796 1.374         0.460
+without ELEV/SLOPE           JNB -0.511 3.364 2.573         0.360
+---------------- OK (5.0 min) ----------------
+
+================ S5 R8 SHAP  (00:39) ================
+   SHAP done: all (00:44)
+   SHAP done: noELEV (00:48)
+R8 top-5 drivers by mean |SHAP| (C):
+ feature      DW_bare  ELEV  L_ALBEDO  L_NDBI  L_NDVI  S2_NDVI
+model  city                                                  
+all    GBE       NaN  0.30      0.22    0.34    0.69     0.38
+       JNB       NaN  0.25      0.36    0.30    0.60     0.48
+       MPM       NaN  0.44      0.27    0.28    0.64     0.39
+       WDH       NaN  0.61      0.46    0.42    0.82     0.49
+noELEV GBE      0.19   NaN      0.26    0.40    0.79     0.36
+       JNB      0.27   NaN      0.36    0.35    0.65     0.42
+       MPM      0.29   NaN      0.34    0.30    0.76     0.40
+       WDH      0.39   NaN      0.45    0.57    0.96     0.45
+---------------- OK (9.4 min) ----------------
+
+================ S6 R9-R11 hotspots/exposure/night  (00:48) ================
+R9/R10 hotspots + exposure:
+ city  AOI_cells  hotspot_cells  hotspot_share_of_city  informal_share_of_city  informal_share_of_hotspots  share_of_informal_in_hotspots    pop_total  pop_informal  pop_informal_hotspot  informal_hotspot_overrepresentation
+ WDH      18600           5067                  0.272                   0.090                       0.006                          0.018 4.410246e+05  1.659149e+05            391.118011                                0.065
+ GBE      29965          11575                  0.386                   0.005                       0.008                          0.582 1.837397e+05  3.790984e+03           2259.104980                                1.507
+ MPM      84834          28994                  0.342                   0.025                       0.051                          0.698 3.365268e+06  2.819329e+05         206697.843750                                2.041
+ JNB     200729          63847                  0.318                   0.042                       0.061                          0.468 6.449360e+06  1.530901e+06         793631.500000                                1.471
+
+R11 night (1 km):
+ city     modis  n_1km_built  spearman_informal_share_vs_nightLST  p_value
+ WDH MOD_NIGHT          106                               -0.643    0.000
+ WDH MYD_NIGHT          106                               -0.654    0.000
+ GBE MOD_NIGHT          350                                0.139    0.009
+ GBE MYD_NIGHT          350                                0.173    0.001
+ MPM MOD_NIGHT          917                                0.342    0.000
+ MPM MYD_NIGHT          917                                0.305    0.000
+ JNB MOD_NIGHT         2541                                0.016    0.432
+ JNB MYD_NIGHT         2541                                0.008    0.704
+---------------- OK (0.0 min) ----------------
+
+================ S7 SUMMARY  (00:48) ================
+R2_LST_vs_MODIS_r: {'GBE': 0.75, 'JNB': 0.5199999809265137, 'MPM': 0.6800000071525574, 'WDH': 0.699999988079071}
+R3_SUHI_2025_10km_C: {'WDH': -2.3499999046325684, 'GBE': 0.5699999928474426, 'MPM': 2.799999952316284, 'JNB': -1.7000000476837158}
+R4_penalty_2025_C: {'WDH': '-0.71 [-1.11, -0.33]', 'GBE': '0.03 [-0.46, 0.64]', 'MPM': '1.05 [0.74, 1.29]', 'JNB': '2.96 [2.76, 3.15]'}
+R5_within_city_rho: {'WDH': nan, 'GBE': nan, 'MPM': -0.42, 'JNB': -0.08}
+R6_inf_minus_frm_slope_C_yr: {'WDH': -0.155, 'GBE': -0.048, 'MPM': -0.015, 'JNB': 0.061}
+R7_random_cv_R2: {'GBE': 0.625, 'JNB': 0.458, 'MPM': 0.641, 'WDH': 0.58}
+R7_block_cv_R2: {'GBE': 0.597, 'JNB': 0.44, 'MPM': 0.622, 'WDH': 0.544}
+R7_buffered_cv_R2: {'GBE': 0.541, 'JNB': 0.402, 'MPM': 0.566, 'WDH': 0.419}
+R7_block_cv_RMSE_C: {'GBE': 1.56, 'JNB': 2.04, 'MPM': 1.32, 'WDH': 1.35}
+R7_LOCO_R2: {'WDH': -6.347, 'GBE': 0.286, 'MPM': 0.375, 'JNB': -2.607}
+R9_informal_overrep_in_hotspots: {'WDH': 0.07, 'GBE': 1.51, 'MPM': 2.04, 'JNB': 1.47}
+---------------- OK (0.0 min) ----------------
+
+######## M3 OVERNIGHT RUN END 2026-12-01 00:48 ########
+                          section result  minutes
+             S0 build 90 m stacks     OK      6.6
+               S1 R2 QA + R3 SUHI     OK      0.0
+    S2 R4 penalty + R5 decoupling     OK      0.2
+                     S3 R6 trends     OK      0.0
+    S4 R7 Random Forest CV + LOCO     OK      5.0
+                       S5 R8 SHAP     OK      9.4
+S6 R9-R11 hotspots/exposure/night     OK      0.0
+                       S7 SUMMARY     OK      0.0
+
+SEND CLAUDE: Desktop/M3_RESULTS/RUN_LOG.txt (upload the file)

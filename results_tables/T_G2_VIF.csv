@@ -1,0 +1,14 @@
+feature,VIF
+L_NDVI,32.65
+L_NDBI,19.12
+L_MNDWI,11.0
+DW_built,9.04
+S2_NDBI,4.68
+DW_bare,4.06
+DW_trees,3.78
+PSLUM,2.36
+DW_grass,2.26
+ELEV,1.96
+POP_per30m,1.53
+L_ALBEDO,1.39
+SLOPE,1.37

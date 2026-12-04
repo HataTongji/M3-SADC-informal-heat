@@ -1,0 +1,9 @@
+section,result,minutes
+S0 build 90 m stacks,OK,6.6
+S1 R2 QA + R3 SUHI,OK,0.0
+S2 R4 penalty + R5 decoupling,OK,0.2
+S3 R6 trends,OK,0.0
+S4 R7 Random Forest CV + LOCO,OK,5.0
+S5 R8 SHAP,OK,9.4
+S6 R9-R11 hotspots/exposure/night,OK,0.0
+S7 SUMMARY,OK,0.0

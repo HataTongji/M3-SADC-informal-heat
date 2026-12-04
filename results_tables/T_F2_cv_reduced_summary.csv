@@ -1,0 +1,19 @@
+,,,R2,R2,RMSE,RMSE,MoranI_resid,MoranI_resid
+,,,mean,std,mean,std,mean,std
+model,scheme,city,,,,,,
+reduced 13,block_1km,GBE,0.601,0.052,1.554,0.091,0.429,0.069
+reduced 13,block_1km,JNB,0.438,0.065,2.042,0.131,0.215,0.069
+reduced 13,block_1km,MPM,0.627,0.021,1.308,0.054,0.264,0.064
+reduced 13,block_1km,WDH,0.539,0.024,1.354,0.057,0.37,0.066
+reduced 13,buffered_block_1km,GBE,0.547,0.054,1.658,0.102,0.472,0.075
+reduced 13,buffered_block_1km,JNB,0.403,0.059,2.106,0.118,0.243,0.075
+reduced 13,buffered_block_1km,MPM,0.572,0.034,1.4,0.086,0.324,0.084
+reduced 13,buffered_block_1km,WDH,0.414,0.034,1.527,0.076,0.401,0.071
+reduced no ELEV/SLOPE,block_1km,GBE,0.573,0.047,1.61,0.092,0.445,0.066
+reduced no ELEV/SLOPE,block_1km,JNB,0.403,0.054,2.106,0.111,0.254,0.08
+reduced no ELEV/SLOPE,block_1km,MPM,0.59,0.021,1.37,0.055,0.295,0.071
+reduced no ELEV/SLOPE,block_1km,WDH,0.501,0.02,1.409,0.054,0.404,0.061
+reduced no ELEV/SLOPE,buffered_block_1km,GBE,0.522,0.051,1.705,0.106,0.474,0.064
+reduced no ELEV/SLOPE,buffered_block_1km,JNB,0.37,0.055,2.164,0.113,0.269,0.083
+reduced no ELEV/SLOPE,buffered_block_1km,MPM,0.543,0.034,1.448,0.087,0.337,0.09
+reduced no ELEV/SLOPE,buffered_block_1km,WDH,0.393,0.028,1.554,0.072,0.415,0.062

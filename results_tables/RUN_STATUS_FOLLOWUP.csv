@@ -1,0 +1,7 @@
+section,result,minutes
+F1 persistence 2014-2025,OK,0.0
+F2 LOCO relative + reduced CV,OK,3.4
+F3 SHAP reduced + PSLUM PD,OK,7.4
+F4 change model 2020-2025,OK,0.4
+F5 population check,OK,0.0
+F6 summary,OK,0.0

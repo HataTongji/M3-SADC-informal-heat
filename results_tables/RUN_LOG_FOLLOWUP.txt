@@ -1,0 +1,173 @@
+loaded stacks: ['WDH', 'GBE', 'MPM', 'JNB'] | RF sample rows: 16467
+
+######## M3 FOLLOW-UP RUN START 2026-12-01 20:21 ########
+
+================ F1 persistence 2014-2025  (20:21) ================
+F1 informal-formal gap (median, C) persistence 2014-2025:
+ city series  n_years  years_informal_hotter  sign_test_p  mean_gap_C  CI_low  CI_high  min_gap_C  max_gap_C
+ GBE  L8+L9       12                     11        0.006       0.919   0.258    1.581     -0.758      2.929
+ GBE L8only       12                     10        0.039       0.914   0.239    1.588     -0.643      2.929
+ JNB  L8+L9       12                     12        0.000       2.562   2.156    2.968      1.002      3.190
+ JNB L8only       12                     12        0.000       2.477   2.083    2.870      1.002      3.124
+ MPM  L8+L9       12                      9        0.146       0.571  -0.318    1.460     -3.188      1.779
+ MPM L8only       12                     10        0.039       0.630  -0.251    1.511     -3.188      1.843
+ WDH  L8+L9       12                      3        0.146      -0.445  -1.183    0.293     -1.929      2.194
+ WDH L8only       12                      3        0.146      -0.535  -1.295    0.225     -1.929      2.194
+---------------- OK (0.0 min) ----------------
+
+================ F2 LOCO relative + reduced CV  (20:21) ================
+rural-ring median LST 2025 (C): {'WDH': 45.65, 'GBE': 39.69, 'MPM': 35.54, 'JNB': 39.38}
+max |r| among reduced predictors: 0.79
+
+F2 leave-one-city-out (LST = absolute, REL = LST minus city rural median):
+ held_out_city                   GBE    JNB    MPM    WDH
+target model                                            
+LST    all 16                 0.286 -2.609  0.376 -6.349
+       reduced 13             0.301 -2.553  0.379 -6.278
+       reduced no ELEV/SLOPE  0.221 -0.477  0.314 -3.820
+REL    all 16                -0.916  0.105 -2.733 -0.149
+       reduced 13            -0.718  0.140 -2.808 -0.145
+       reduced no ELEV/SLOPE -0.304 -0.136 -2.880 -1.184
+
+mean bias (pred - obs, C):
+ held_out_city                  GBE   JNB   MPM   WDH
+target model                                        
+LST    all 16                -0.23  4.58  0.28 -5.16
+       reduced 13            -0.42  4.54  0.30 -5.12
+       reduced no ELEV/SLOPE  0.15  2.06  0.34 -4.07
+REL    all 16                 2.72 -0.91 -3.79  1.18
+       reduced 13             2.56 -0.79 -3.85  1.19
+       reduced no ELEV/SLOPE  0.69  1.14 -3.88  2.38
+   CV done: reduced 13 (20:23)
+   CV done: reduced no ELEV/SLOPE (20:24)
+
+F2 spatial CV, reduced predictors:
+                                                   R2          RMSE        MoranI_resid       
+                                                mean    std   mean    std         mean    std
+model                 scheme             city                                                
+reduced 13            block_1km          GBE   0.601  0.052  1.554  0.091        0.429  0.069
+                                         JNB   0.438  0.065  2.042  0.131        0.215  0.069
+                                         MPM   0.627  0.021  1.308  0.054        0.264  0.064
+                                         WDH   0.539  0.024  1.354  0.057        0.370  0.066
+                      buffered_block_1km GBE   0.547  0.054  1.658  0.102        0.472  0.075
+                                         JNB   0.403  0.059  2.106  0.118        0.243  0.075
+                                         MPM   0.572  0.034  1.400  0.086        0.324  0.084
+                                         WDH   0.414  0.034  1.527  0.076        0.401  0.071
+reduced no ELEV/SLOPE block_1km          GBE   0.573  0.047  1.610  0.092        0.445  0.066
+                                         JNB   0.403  0.054  2.106  0.111        0.254  0.080
+                                         MPM   0.590  0.021  1.370  0.055        0.295  0.071
+                                         WDH   0.501  0.020  1.409  0.054        0.404  0.061
+                      buffered_block_1km GBE   0.522  0.051  1.705  0.106        0.474  0.064
+                                         JNB   0.370  0.055  2.164  0.113        0.269  0.083
+                                         MPM   0.543  0.034  1.448  0.087        0.337  0.090
+                                         WDH   0.393  0.028  1.554  0.072        0.415  0.062
+---------------- OK (3.4 min) ----------------
+
+================ F3 SHAP reduced + PSLUM PD  (20:24) ================
+   SHAP + PD done: reduced (20:27)
+   SHAP + PD done: reduced_noELEV (20:32)
+F3 top-5 drivers, reduced predictors (mean |SHAP|, C):
+ feature              DW_bare  DW_trees  ELEV  L_ALBEDO  L_NDBI  L_NDVI  PSLUM  S2_NDBI
+model          city                                                                   
+reduced        GBE      0.26       NaN  0.26      0.26    0.42    0.86    NaN      NaN
+               JNB      0.32       NaN   NaN      0.40    0.38    0.81    NaN     0.29
+               MPM      0.32       NaN  0.43      0.29    0.37    0.82    NaN      NaN
+               WDH      0.46       NaN  0.59      0.50    0.52    1.06    NaN      NaN
+reduced_noELEV GBE      0.28      0.24   NaN      0.32    0.46    0.88    NaN      NaN
+               JNB      0.35       NaN   NaN      0.42    0.41    0.76    NaN     0.28
+               MPM      0.37      0.23   NaN      0.39    0.37    0.88    NaN      NaN
+               WDH      0.50       NaN   NaN      0.52    0.65    1.05   0.39      NaN
+
+F3 PSLUM signed SHAP where P>0.7 (C):
+ city             GBE   JNB   MPM   WDH
+model                                 
+reduced        -0.32 -0.41 -0.15 -0.27
+reduced_noELEV -0.56 -0.55 -0.29 -0.28
+
+F3 PSLUM partial dependence, LST(P=1) - LST(P=0) (C):
+ city             GBE   JNB   MPM   WDH
+model                                 
+reduced        -0.63 -1.00 -0.44 -1.29
+reduced_noELEV -1.22 -1.35 -1.04 -1.61
+
+F3 raw mean LST by PSLUM bin (no model):
+ city          GBE    JNB    MPM    WDH
+PSLUM_bin                             
+(0.0, 0.1]  36.71  38.96  37.57  43.57
+(0.1, 0.3]  38.80  36.86  37.35  43.55
+(0.3, 0.5]  39.78  38.10  38.13  43.85
+(0.5, 0.7]  40.38  38.92  38.72  43.44
+(0.7, 0.9]  39.58  39.15  39.18  42.67
+(0.9, 1.0]  39.46  41.07  39.29  41.68
+---------------- OK (7.4 min) ----------------
+
+================ F4 change model 2020-2025  (20:32) ================
+   Windhoek 2020: Windhoek_2020_Prob.tif
+WDH: share P>0.7 in city 2020 0.000 -> 2025 0.094 | cells 18,600
+   Gaborone 2020: Gaborone_2020_Prob.tif
+GBE: share P>0.7 in city 2020 0.000 -> 2025 0.005 | cells 29,965
+   Maputo 2020: Maputo_2020_Prob.tif
+MPM: share P>0.7 in city 2020 0.000 -> 2025 0.045 | cells 84,091
+   Johannesburg 2020: Johannesburg_2020_Prob.tif
+JNB: share P>0.7 in city 2020 0.001 -> 2025 0.046 | cells 200,675
+
+F4 change in relative LST, (2024-25) minus (2019-20), by settlement change class (C, 95% block-bootstrap CI):
+ city                             category  n_cells  dRelLST_C  CI_low  CI_high  minus_stable_formal_C  diff_CI_low  diff_CI_high  dNDVI_mean
+ WDH      new_informal (P20<0.3, P25>0.7)     1575      0.720   0.437    0.985                  0.501        0.179         0.789       0.005
+ WDH           stable_informal (both>0.7)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ WDH     lost_informal (P20>0.7, P25<0.3)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ WDH stable_formal (both<0.3, built>=0.5)     1960      0.219   0.054    0.396                    NaN          NaN           NaN       0.018
+ GBE      new_informal (P20<0.3, P25>0.7)      158     -2.355  -2.538   -1.775                 -1.796       -2.085        -1.000       0.006
+ GBE           stable_informal (both>0.7)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ GBE     lost_informal (P20>0.7, P25<0.3)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ GBE stable_formal (both<0.3, built>=0.5)     1538     -0.558  -0.786   -0.345                    NaN          NaN           NaN       0.003
+ MPM      new_informal (P20<0.3, P25>0.7)     1427      1.150   0.941    1.399                 -0.175       -0.428         0.096       0.009
+ MPM           stable_informal (both>0.7)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ MPM     lost_informal (P20>0.7, P25<0.3)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ MPM stable_formal (both<0.3, built>=0.5)    10835      1.325   1.214    1.451                    NaN          NaN           NaN      -0.008
+ JNB      new_informal (P20<0.3, P25>0.7)     8871      0.836   0.712    0.951                  0.396        0.270         0.527      -0.014
+ JNB           stable_informal (both>0.7)        2        NaN     NaN      NaN                    NaN          NaN           NaN       0.029
+ JNB     lost_informal (P20>0.7, P25<0.3)        0        NaN     NaN      NaN                    NaN          NaN           NaN         NaN
+ JNB stable_formal (both<0.3, built>=0.5)    43607      0.440   0.387    0.499                    NaN          NaN           NaN      -0.013
+
+F4 1 km block regression dRelLST ~ dP + dNDVI (C per unit change):
+ city  n_blocks  beta_dP_C_per_unit  CI_low  CI_high  beta_dNDVI_C_per_unit  dNDVI_CI_low  dNDVI_CI_high  spearman_dP_dREL  spearman_p
+ WDH       172               0.318  -0.765    1.312                  1.999        -8.822         12.092            -0.022       0.770
+ GBE       285              -0.928  -3.451    1.719                -12.927       -18.321         -7.770             0.080       0.176
+ MPM       752              -0.636  -1.089   -0.169                -18.594       -22.462        -14.664            -0.238       0.000
+ JNB      1736               0.424   0.066    0.797                -16.019       -17.733        -14.195             0.007       0.764
+---------------- OK (0.4 min) ----------------
+
+================ F5 population check  (20:32) ================
+F5 population check (compare pop_AOI with census/official figures):
+ city  AOI_km2  pop_AOI  density_per_km2  pop_informal  informal_pop_share  informal_area_share  max_pop_per_90m_cell
+ WDH    151.2   441025             2916        165915               0.376                0.090                 501.1
+ GBE    256.5   183756              716          3791               0.021                0.005                 122.3
+ MPM    701.0  3366528             4803        281933               0.084                0.025                 860.9
+ JNB   1643.9  6482383             3943       1530901               0.236                0.041                3990.4
+---------------- OK (0.0 min) ----------------
+
+================ F6 summary  (20:32) ================
+F1_years_informal_hotter_L8L9: {'GBE': 11, 'JNB': 12, 'MPM': 9, 'WDH': 3}
+F1_sign_test_p_L8L9: {'GBE': 0.0063, 'JNB': 0.0005, 'MPM': 0.146, 'WDH': 0.146}
+F1_mean_gap_C_L8L9: {'GBE': '0.92 [0.26, 1.58]', 'JNB': '2.56 [2.16, 2.97]', 'MPM': '0.57 [-0.32, 1.46]', 'WDH': '-0.44 [-1.18, 0.29]'}
+F2_LOCO_R2_REL_reduced: {'WDH': -0.145, 'GBE': -0.718, 'MPM': -2.808, 'JNB': 0.14}
+F2_LOCO_R2_REL_reduced_noELEV: {'WDH': -1.184, 'GBE': -0.304, 'MPM': -2.88, 'JNB': -0.136}
+F2_block_cv_R2_reduced: {'GBE': 0.601, 'JNB': 0.438, 'MPM': 0.627, 'WDH': 0.539}
+F2_buffered_cv_R2_reduced: {'GBE': 0.547, 'JNB': 0.403, 'MPM': 0.572, 'WDH': 0.414}
+F3_PSLUM_PD_P1_minus_P0_C: {'GBE': -0.63, 'JNB': -1.0, 'MPM': -0.44, 'WDH': -1.29}
+F4_new_informal_minus_stable_formal_C: {'WDH': '0.50 [0.18, 0.79] n=1575', 'GBE': '-1.80 [-2.08, -1.00] n=158', 'MPM': '-0.18 [-0.43, 0.10] n=1427', 'JNB': '0.40 [0.27, 0.53] n=8871'}
+F4_beta_dP_C_per_unit: {'WDH': '0.32 [-0.76, 1.31]', 'GBE': '-0.93 [-3.45, 1.72]', 'MPM': '-0.64 [-1.09, -0.17]', 'JNB': '0.42 [0.07, 0.80]'}
+F5_pop_AOI: {'WDH': 441025, 'GBE': 183756, 'MPM': 3366528, 'JNB': 6482383}
+---------------- OK (0.0 min) ----------------
+
+######## M3 FOLLOW-UP RUN END 2026-12-01 20:32 ########
+                      section result  minutes
+     F1 persistence 2014-2025     OK      0.0
+F2 LOCO relative + reduced CV     OK      3.4
+   F3 SHAP reduced + PSLUM PD     OK      7.4
+    F4 change model 2020-2025     OK      0.4
+          F5 population check     OK      0.0
+                   F6 summary     OK      0.0
+
+SEND CLAUDE: Desktop/M3_RESULTS/RUN_LOG_FOLLOWUP.txt
